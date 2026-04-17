@@ -1,0 +1,27 @@
+services:
+  mongo-trabajadores:
+    image: mongo:6
+    ports:
+      - 27017:27017
+    volumes:
+      - mongo_data:/data/db
+    networks:
+      - servicio-net
+
+  trabajadores-service:
+    build: .
+    ports:
+      - 3000:3000
+    environment:
+      MONGO_URI: mongodb://mongo-trabajadores:27017/trabajadoresdb
+    depends_on:
+      - mongo-trabajadores
+    networks:
+      - servicio-net
+
+volumes:
+  mongo_data:
+
+networks:
+  servicio-net:
+    driver: bridge
